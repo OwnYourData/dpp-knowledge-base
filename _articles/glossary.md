@@ -4,7 +4,7 @@ description: The terms that come up again and again around Digital Product Passp
 section: Basics
 order: 5
 audience: everyone working with Digital Product Passports
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-11
 image: /assets/img/glossary-map.svg
 image_alt: "A product, as model, batch or item, carries a data carrier such as a QR code. It holds the unique product identifier, a web link, which leads to the passport with its DPP identifier, header and data elements, kept by a custodian. The economic operator writes through the lifecycle API of a DPP service. The EU DPP registry records the identifiers and where each passport is kept. Readers get the public part, and more according to access class and access grant."
 image_caption: "How the main terms fit together."
@@ -100,7 +100,7 @@ DPP service
 : A system that offers the lifecycle API for passports. The [DPP Service]({{ '/dpp-service/' | relative_url }}) of OwnYourData is one open implementation.
 
 DPP service provider
-: A company that keeps or serves passports on behalf of an economic operator. The Commission plans rules for such providers, including certification, for 2027.
+: A company that keeps or serves passports on behalf of an economic operator. The Commission plans a delegated act with requirements for such providers for Q2 2027, and guidelines for Q3 2027.
 
 ## E
 
@@ -137,7 +137,7 @@ Implementing act
 ## L
 
 Legitimate interest
-: Under the Battery Regulation, the group of readers – such as repairers, second-life operators and recyclers – who may see more of a passport than the public. An implementing act is to define it.
+: Under the Battery Regulation, the group of readers – such as repairers, second-life operators and recyclers – who may see more of a passport than the public. An implementing act is to define it; a draft was published in October 2026, and the Commission plans to adopt it in Q1 2027.
 
 Lifecycle API
 : The interface defined in EN 18222 to create, read, update and end passports, and to read earlier versions.

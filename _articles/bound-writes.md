@@ -1,12 +1,12 @@
 ---
 title: "Bound writes and the write log: who asked for each change"
-description: Every token that changes a passport names the one request it was made for, and the DPP Service records each change before it makes it. What the claim rqh is, what changes on 1 December 2026, what the write log holds and how an owner checks it with bin/verify_writes.
+description: Every token that changes a passport names the one request it was made for, and the DPP Service records each change before it makes it. What the claim rqh is, what the write log holds and how an owner checks it with bin/verify_writes.
 section: Concepts
 order: 1.7
 audience: economic operators, developers of DPP clients, DPP service providers
-last_reviewed: 2026-10-31
+last_reviewed: 2026-12-11
 image: /assets/img/bound-writes.svg
-image_alt: "Four steps. 1 Token: the writer signs a token with the document key of its own DID – audience this service, at most 15 minutes, a jti accepted once, and the claim rqh, a hash of method, request-target and body. 2 Request: the service compares rqh with the request before anything happens; a token that names another request is refused with 401. 3 Write log: an entry 'request' is written before anything changes, an entry 'outcome' when the request ends; entries are only ever added. 4 Check: the operator exports the entries of a passport, and the owner checks them with bin/verify_writes and the public keys of the signers. Banner: from 1 December 2026 a write without rqh is refused."
+image_alt: "Four steps. 1 Token: the writer signs a token with the document key of its own DID – audience this service, at most 15 minutes, a jti accepted once, and the claim rqh, a hash of method, request-target and body. 2 Request: the service compares rqh with the request before anything happens; a token that names another request is refused with 401. 3 Write log: an entry 'request' is written before anything changes, an entry 'outcome' when the request ends; entries are only ever added. 4 Check: the operator exports the entries of a passport, and the owner checks them with bin/verify_writes and the public keys of the signers. Banner: a write without rqh is refused."
 image_caption: "The token names its request, the log keeps it, the owner checks it."
 image_width: 960
 image_height: 430
@@ -24,7 +24,7 @@ further:
     what: section 11, every change bound to its author
   - title: DPP Service API
     url: "/api-docs/index.html"
-    what: the bearer token, the header X-DPP-Request-Binding and WWW-Authenticate
+    what: the bearer token and WWW-Authenticate
   - title: RFC 9449 – OAuth 2.0 Demonstrating Proof of Possession (DPoP)
     url: "https://www.rfc-editor.org/rfc/rfc9449"
     what: the ath claim, after which rqh is encoded
@@ -39,11 +39,11 @@ related:
 
 - Every token for the DPP Service is **self-issued, short-lived and accepted once**. A client signs a fresh one for every call.
 - The token of every **write** also names the request it was made for, in the claim **`rqh`**: a hash over method, address and body. A token that names another request is refused.
-- **From 1 December 2026, a write without `rqh` is refused.** Until then it is accepted, and the answer carries the header `X-DPP-Request-Binding`.
+- **A write without `rqh` is refused**, like a token that does not hold.
 - Before it changes anything, the service records the request in a **write log** that is only ever added to. The owner of a passport gets an export and checks it with **`bin/verify_writes`**, using nothing but the public keys of the signers.
 </div>
 
-> **What changes on 1 December 2026.** Until 30 November 2026, the service still accepts a write whose token carries no `rqh`. It answers with the header `X-DPP-Request-Binding: missing;until="2026-12-01"` and records the write as unbound. From 1 December 2026, such a write is refused like a token that does not hold: `401` with `WWW-Authenticate: Bearer error="invalid_token"`, and nothing changes. Reads need no `rqh`. The DPP Manager sends the claim from version 0.1.11 – earlier versions can no longer write from that day.
+> **A write without `rqh` is refused** like a token that does not hold: `401` with `WWW-Authenticate: Bearer error="invalid_token"`, and nothing changes. Reads need no `rqh`. The DPP Manager sends the claim from version 0.1.11.
 
 ## Why bind a token to its request
 
@@ -57,9 +57,10 @@ Every request to the DPP Service that needs a token – every write, and every r
 
 | Claim | What it says |
 |---|---|
-| `iss` | the caller's `did:oyd`; the token is signed with the document key of that DID |
+| `iss` | the caller's `did:oyd`; the token is signed with the document key of that DID – EdDSA for an Ed25519 key, ES256 for a P-256 key, which can also be kept in a secure element or a hardware security module; the algorithm has to match the key |
 | `aud` | this service, so the token is valid nowhere else |
-| `exp` | at most 15 minutes after it was issued |
+| `iat` | when the token was issued |
+| `exp` | at most 15 minutes after it was issued; for `iat` and `exp`, the clocks of caller and service may differ by up to 60 seconds |
 | `jti` | a unique value. The service accepts each token **once** and refuses the same `iss` and `jti` again until the token has expired, so a client signs a fresh token for every call |
 | `rqh` | on writes: the request the token was made for (see below) |
 
@@ -165,4 +166,4 @@ A bound entry shows that the holder of the issuer's key asked for this request, 
 > - **The export comes from the operator.** The owner asks the operator of the service for it; the API does not hand out the log.
 {: .open}
 
-This article explains how the DPP Service binds and records writes; it is not legal advice. It reflects the state of 31 October 2026.
+This article explains how the DPP Service binds and records writes; it is not legal advice. It reflects the state of 11 December 2026.

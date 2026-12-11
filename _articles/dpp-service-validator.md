@@ -1,10 +1,10 @@
 ---
 title: "DPP Service Validator: daily, public checks of DPP services"
-description: Every listed DPP service is checked every day against open criteria – transport security, the EN 18222 API and protection against unauthorised changes – and the results are published for everyone to see.
+description: DPP services are checked against open criteria – transport security, the EN 18222 API and protection against unauthorised changes – every day when their operator lists them, and the results are published for everyone to see.
 section: Tools
 order: 3
 audience: DPP service providers, economic operators choosing a provider
-last_reviewed: 2026-10-16
+last_reviewed: 2026-12-11
 image: /assets/img/criteria-two-tools.svg
 image_alt: "Diagram: the open repository dpp-criteria holds passport criteria, service criteria and the list of checked services. The DPP Linter applies the passport criteria to one passport on demand; the DPP Service Validator applies the service criteria to every listed DPP service every day. Criteria and services are added by pull request."
 image_caption: "One set of open criteria, two tools: the linter checks a passport, the validator checks the service behind it."
@@ -38,7 +38,7 @@ related:
 <p class="label">In short</p>
 
 - The DPP Service Validator checks **DPP services** – the systems that hold and serve passports – not single passports.
-- Every listed service is checked **every day** against the service criteria of the open repository dpp-criteria.
+- A service its operator lists is checked **every day** against the service criteria of the open repository dpp-criteria. Services from our own research are checked read-only, at most once a week.
 - It checks transport security, the lifecycle API of EN 18222, and that nobody can create or change a passport without authorisation.
 - Results are **public**, with every finding and the exact version of the criteria used.
 - Any operator can add their own service with a pull request. It is free and open source.
@@ -64,7 +64,9 @@ Each run records which commit of dpp-criteria it used, and each criterion links 
 
 ## How a service gets listed
 
-A service is listed only by its operator, or with the operator's consent. The operator opens a pull request to dpp-criteria with a short entry: name, operator, API address, a contact address and a **test passport** that stays online while the service is listed.
+An operator lists its service itself, or someone lists it with the operator's consent: a pull request to dpp-criteria with a short entry – name, operator, API address, a contact address and a **test passport** that stays online while the service is listed. These services are checked in full every day.
+
+We also list services we found in our own research, from public information. Their entries are marked as such, may be incomplete or out of date, and are checked read-only at most once a week – or not at all, if that is not possible. Open software without a public instance is checked once a week on a short-lived test instance of our own. An operator can correct such an entry, take it over or have it removed.
 
 What the daily run sends is deliberately small: about 30 requests and TLS handshakes, one after another. It reads the test passport and an identifier that does not exist, sends one plain HTTP request to check the redirect to HTTPS, and tries to create and change a passport **without credentials** – requests that must be refused. No DELETE is ever sent, and the body of the change attempt is empty.
 
@@ -83,4 +85,4 @@ Results follow the same logic as the [DPP Linter]({{ '/dpp-linter/' | relative_u
 > The results state how many automated checks a service passed on a given day. They are not a certification and do not establish a presumption of conformity. Checks that need credentials, such as writing a passport, and ratings over several days are not part of the daily run yet.
 {: .open}
 
-So far the OwnYourData DPP Service is the only listed service. The criteria are written for any service that follows the standards – the more services take part, the more useful the comparison becomes.
+On 11 December 2026, nine services are listed: two maintained by their operators and checked in full every day, and seven from our own research. Of those seven, one is checked on a test instance of our own and two read-only; four could not be checked, three because no EN 18222 paths were found and one because its paths answer only with credentials. The criteria are written for any service that follows the standards – the more operators take part, the more useful the comparison becomes.

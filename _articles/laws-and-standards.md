@@ -1,10 +1,10 @@
 ---
 title: "Laws and standards behind the Digital Product Passport"
-description: Which EU regulations require passports, what delegated and implementing acts add, and which eight European standards say how passport systems are built – with the state of each as of October 2026.
+description: Which EU regulations require passports, what delegated and implementing acts add, and which eight European standards say how passport systems are built – with the state of each as of December 2026.
 section: Basics
 order: 3
 audience: compliance and product teams, DPP service providers, developers
-last_reviewed: 2026-10-16
+last_reviewed: 2026-12-11
 image: /assets/img/laws-layers.svg
 image_alt: "Four layers. EU regulations say that there is a passport and how the system works: ESPR 2024/1781, batteries 2023/1542, construction products 2024/3110, toys 2025/2509, detergents 2026/405. Delegated acts say what goes in, who sees it and from when, per product group: iron and steel expected Q4 2026, textiles, tyres and aluminium 2027, furniture 2028, mattresses 2029, DPP service providers 2027. Implementing acts set up the EU registry (2026/1778) and cite the standards (2026/1736); battery access rules are pending. Harmonised standards say how systems are built: EN 18216, 18219, 18220, 18221, 18222, 18223 cited; EN 18239 and 18246 published, not yet cited."
 image_caption: "Four layers of rules. Solid: in force, adopted or cited. Dashed: planned, pending or not yet cited."
@@ -31,6 +31,12 @@ further:
   - title: Implementing Decision (EU) 2026/1736
     url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026D1736"
     what: the six cited standards
+  - title: Implementing Decision (EU) 2026/2048
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026D2048"
+    what: EN 18060:2025, the first harmonised standard under the Battery Regulation
+  - title: "European Commission: Digital Product Passport"
+    url: "https://single-market-economy.ec.europa.eu/single-market/digital-product-passport_en"
+    what: the Commission's timeline for the acts still to come
   - title: Regulation (EU) 2024/3110 (construction products)
     url: "https://eur-lex.europa.eu/eli/reg/2024/3110/oj"
     what: Chapter X, Articles 75 to 80
@@ -46,7 +52,7 @@ related:
 - **Regulations** decide that a product group gets a passport and how the system works: the Ecodesign Regulation (ESPR) for most products, and own regulations for batteries, construction products, toys and detergents.
 - **Delegated acts** fill in each product group: what goes into the passport, who may see it and from when. For ESPR products, none has been adopted yet.
 - **Implementing acts** set up what everybody shares: the EU registry, live since 20 July 2026, and the citation of the standards.
-- **Eight European standards** say how passport systems are built. Six are cited in the Official Journal and give a presumption of conformity; two were published in September 2026 and are not cited yet.
+- **Eight European standards** say how passport systems are built. Six are cited in the Official Journal and give a presumption of conformity under the ESPR; two were published in September 2026 and, as of 11 December 2026, are not cited.
 - Following the standards is voluntary. The legal obligations come from the regulations and delegated acts.
 </div>
 
@@ -106,9 +112,11 @@ With standardisation request M/604, the Commission asked CEN and CENELEC for Eur
 
 {% include figure.html src="/assets/img/standards-path.svg" alt="Five steps from the product to its data, each with its standard: data carrier – EN 18220; unique identifier – EN 18219; exchange protocols and lifecycle API – EN 18216 and EN 18222; passport data – EN 18223; storage, versions and back-up – EN 18221. Below, spanning all steps: EN 18239 for access rights and security, EN 18246 for authentication and integrity, both dashed as not yet cited." caption="Each standard covers one step on the way from the product to its data; two apply across all of them." width="960" height="356" %}
 
-The first six were published on 27 May 2026 and cited in the Official Journal by Implementing Decision (EU) 2026/1736 in July 2026. EN 18239 and EN 18246 followed on 16 September 2026.
+The first six were published on 27 May 2026 and cited in the Official Journal by Implementing Decision (EU) 2026/1736 in July 2026. EN 18239 and EN 18246 followed on 16 September 2026. The Commission's timeline planned their citation for November 2026; as of 11 December 2026, they are not cited.
 
 **What "cited" means.** A standard cited in the Official Journal is a *harmonised standard*. A system that follows it is presumed to meet the requirements of the regulation that the standard covers. Which requirements those are is listed in Annex ZA of each standard – and the list is precise. EN 18221, for example, covers how a back-up copy works, but states that following it does not by itself establish that a back-up exists.
+
+**Which regulation a citation covers.** Implementing Decision (EU) 2026/1736 cites the six standards in support of the ESPR. It gives a presumption of conformity under the ESPR only, not under the Battery Regulation. The first harmonised standard under the Battery Regulation is EN 18060:2025 on the performance and durability of electric-vehicle batteries, cited by Implementing Decision (EU) 2026/2048 – not a passport standard. A draft delegated act of 29 September 2026 would require the battery's QR code to follow EN 18220:2026 and its identifier EN 18219:2026; it has not been adopted.
 
 **What "not yet cited" means.** EN 18239 and EN 18246 are complete, published standards and can be applied today. Until they are cited, following them gives no presumption of conformity for access rights, security or integrity.
 
@@ -116,16 +124,18 @@ Using the standards is voluntary. A system can meet the regulation in another wa
 
 ## Implementing acts: the shared infrastructure
 
-**The EU registry.** Implementing Regulation (EU) 2026/1778 sets up the EU DPP registry, which has been live since 20 July 2026. It records unique identifiers, the commodity code and a reference to the DPP service provider – not the content of the passport. Economic operators enrol with a qualified electronic seal or signature under the eIDAS Regulation. Customs check the registration before a product is released.
+**The EU registry.** Implementing Regulation (EU) 2026/1778 sets up the EU DPP registry, which has been live since 20 July 2026. It records unique identifiers, the commodity code and a reference to the DPP service provider – not the content of the passport. Economic operators enrol with a qualified electronic seal or signature under the eIDAS Regulation; enrolment is open. Customs check the registration before a product is released. The Commission published the technical guidance for connecting to the registry – an API, OpenAPI specifications and semantic data resources for battery passport data – on 30 October 2026.
 
 **The citation of standards.** Implementing Decision (EU) 2026/1736 is the act that turned the first six standards into harmonised standards for the ESPR.
 
+**Access to the battery passport.** The implementing act on who has a legitimate interest in the restricted parts of the battery passport exists as a draft of 19 October 2026; the Commission plans to adopt it in the first quarter of 2027.
+
 ## Still open
 
-> - **Delegated acts for ESPR product groups.** Iron and steel is expected in Q4 2026, the next groups from 2027. None has been adopted yet.
-> - **Access rules for the battery passport.** The rules on who has a legitimate interest, and what such readers may see, were due by 18 August 2026 and have not been adopted.
-> - **Rules for DPP service providers.** The ESPR allows the Commission to set requirements for DPP service providers, including certification. The Commission plans this delegated act for 2027. Until then, no provider can be certified.
-> - **Citation of EN 18239 and EN 18246** in the Official Journal.
+> - **Delegated acts for ESPR product groups.** The Commission's timeline gives Q4 2026 for iron and steel; by 8 December 2026, neither the act nor a draft had been published. Textiles, tyres and aluminium follow in Q3–Q4 2027. None has been adopted yet.
+> - **Access rules for the battery passport.** The rules on who has a legitimate interest, and what such readers may see, were due by 18 August 2026. A draft was open for feedback until 16 November 2026; adoption is planned for the first quarter of 2027.
+> - **Rules for DPP service providers.** The ESPR allows the Commission to set requirements for DPP service providers, including certification. The Commission plans this delegated act for Q2 2027 and guidelines for Q3 2027. Until then, no provider can be certified.
+> - **Citation of EN 18239 and EN 18246** in the Official Journal. The Commission planned it for November 2026; it has not happened by 11 December 2026.
 {: .open}
 
 ## How our tools follow the rules
@@ -136,4 +146,4 @@ The OwnYourData tools are built on the published standards, and each of them sta
 - The [DPP Linter]({{ '/dpp-linter/' | relative_url }}) checks a passport's identifier and data model against EN 18219 and EN 18223.
 - The [criteria catalogue]({{ '/dpp-criteria/' | relative_url }}) names, for every check, the regulation or standard and the exact clause it comes from.
 
-This article explains the rules; it is not legal advice. It reflects the state of 16 October 2026 – for binding text, use the acts on EUR-Lex linked below.
+This article explains the rules; it is not legal advice. It reflects the state of 11 December 2026 – for binding text, use the acts on EUR-Lex linked below.

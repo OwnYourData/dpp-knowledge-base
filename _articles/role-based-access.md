@@ -4,7 +4,7 @@ description: Not every field of a passport is for everyone. How the DPP Service 
 section: Concepts
 order: 2
 audience: economic operators, DPP service providers, developers
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-11
 image: /assets/img/access-classes.svg
 image_alt: "Matrix of readers and access classes. Anyone sees the public part; a repair shop or recycler with an access grant also sees the legitimate-interest part; authorities and the owning economic operator see the whole passport."
 image_caption: "Three access classes, using a battery passport as the example. Whoever may read a class also reads every class to its left."
@@ -183,7 +183,7 @@ Entries are only ever added; the database itself refuses changes. They are kept 
 
 ## What is still open
 
-> The legal side is not finished. The Battery Regulation required the Commission to adopt rules on who counts as a person with a legitimate interest by 18 August 2026; that deadline passed without them. The access-rights standard EN 18239 was published in September 2026 but is not yet cited in the Official Journal. Until both are settled, the economic operator decides who receives a legitimate-interest grant. The classes and the grant mechanism do not depend on how that question is answered.
+> The legal side is not finished. The Battery Regulation required the Commission to adopt rules on who counts as a person with a legitimate interest by 18 August 2026; that deadline passed without them. A draft was open for feedback until 16 November 2026, and the Commission plans to adopt the rules in the first quarter of 2027. The access-rights standard EN 18239 was published in September 2026 and, as of 11 December 2026, is not cited in the Official Journal. Until both are settled, the economic operator decides who receives a legitimate-interest grant. The classes and the grant mechanism do not depend on how that question is answered.
 {: .open}
 
 Passports without a policy stay as they are: public as a whole, to every reader.

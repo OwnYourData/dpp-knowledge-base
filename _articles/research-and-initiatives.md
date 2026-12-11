@@ -4,7 +4,7 @@ description: The laws say that there will be passports, and the standards say ho
 section: Basics
 order: 3.5
 audience: product and compliance teams, DPP service providers, developers, researchers
-last_reviewed: 2026-10-18
+last_reviewed: 2026-12-11
 image: /assets/img/research-landscape.svg
 image_alt: "Five groups. Specifications say what a passport looks like: the European standards EN 18216 and EN 18219 to 18223 from CEN/CENELEC JTC 24, the Asset Administration Shell release 26-01 of the IDTA, the GS1 Digital Link, the UN Transparency Protocol 0.8, W3C Verifiable Credentials 2.0, and OPC 30450-1, still a release candidate. EU projects try it out at scale: CIRPASS-2 with 49 partners and 13 pilots, CE-RISE, Catena-X and Eclipse Tractus-X, and Eclipse OSS4DPP, which has not launched yet. Tests and reference data: the BatteryPass-Ready test environment, the CIRPASS-2 test environment, the battery data model 2.0.1, the CIRPASS-2 ontologies and the UNTP playground. Public infrastructure: the EU DPP registry, live since 20 July 2026; registering passports and rules for DPP service providers are still pending. In Austria: the lighthouse projects PACE-DPP, where the tools of this knowledge base come from, and PASSAT, coordinated by AIT from 2025 to 2028, the Plattform Industrie 4.0 Österreich and the demonstrator of GS1 Austria."
 image_caption: "Who works on what. Framed: the main reference in its group. Dashed: planned, pending or not yet open."
@@ -43,7 +43,7 @@ related:
 - **CIRPASS-2** is the EU's main project for passports at scale: 49 partners, 13 pilots in textiles, electronics, tyres and construction, until April 2027. It publishes a reference architecture, an open-source test environment and ontologies.
 - **BatteryPass-Ready** prepares the battery passport due from 18 February 2027: a free test environment for passport systems and an openly licensed data model.
 - **Standards and specifications** come from several bodies: the European standards of CEN/CENELEC JTC 24, the Asset Administration Shell of the IDTA, the GS1 Digital Link, the UN Transparency Protocol and W3C Verifiable Credentials.
-- **The EU registry** has been live since 20 July 2026, but passports cannot be registered there yet.
+- **The EU registry** has been live since 20 July 2026, and organisations can enrol. Whether passports can be registered there yet, the Commission has not said.
 - **In Austria,** PACE-DPP and PASSAT are the two lighthouse projects for the passport. The tools in this knowledge base come from PACE-DPP.
 </div>
 
@@ -74,7 +74,7 @@ This article is about projects and initiatives, not about DPP services: who rese
 - the **reference architecture**, with roles, building blocks and recommendations – how our tools fit into it is shown in [CIRPASS-2 reference architecture]({{ '/reference-architecture/' | relative_url }});
 - an **open-source test environment** under Apache-2.0, with a mock of the EU registry, a validator and a renderer ([Zenodo](https://doi.org/10.5281/zenodo.20749604));
 - **ontologies** for passport data, with SHACL views per access level, so that a check can tell what each group of readers may see ([documentation](https://cirpass-2.github.io/ontologies-docs/));
-- a **catalogue of open-source DPP software** – 51 entries in October 2026, with an open form for new ones – and a **Community of Practice**, mostly providers of DPP software and services.
+- a **catalogue of open-source DPP software** – 53 entries on 11 December 2026, with an open form for new ones – and a **Community of Practice**, mostly providers of DPP software and services.
 
 CIRPASS-2 has also surveyed the field itself. Its report [DPP Standardisation Initiatives & Projects around the World](https://zenodo.org/records/20849016) is wider than this article and covers initiatives outside Europe.
 
@@ -91,7 +91,7 @@ The battery passport is the first one with a fixed date: 18 February 2027, for l
 - a **[test environment](https://batterypass-ready.gefeg.com/)**, live since June 2026 and free with an account. It runs eleven test scenarios in three use cases against a passport system – the lifecycle API of EN 18222 in the roles of economic operator, main and back-up DPP service provider – and validates the data. Since 16 October 2026, a confirmation run produces a PDF report. The code of the test environment is not open.
 - a **[data model](https://thebatterypass.eu/battery-pass-ready/resources/)**, version 2.0.1 under CC BY 4.0: JSON schemas per battery category with the passport header of the European standards, and a variant for the obligations from 18 February 2027.
 
-The Commission has added a guide of its own: [Digital Batteries Passport – data points by category](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf), with 71 data points, published on 15 August 2026.
+The Commission has added a guide of its own: [Digital Batteries Passport – data points by category](https://single-market-economy.ec.europa.eu/document/download/cd1e5e6c-4a4a-4b99-995a-49eb6916187e_en?filename=Digital%20Batteries%20Passport%20-%20data%20point%20by%20category.pdf), with 71 data points, in version 4 of 19 November 2026.
 
 **Catena-X**, the data ecosystem of the automotive industry, works on passports inside its data space. Eclipse Tractus-X publishes its [semantic models](https://github.com/eclipse-tractusx/sldt-semantic-models) – among them the Digital Product Passport 7.0.0 and the Battery Pass 6.1.0, with example payloads – and the [Industry Core Hub](https://github.com/eclipse-tractusx/industry-core-hub). Passports exchanged there are not public. Applications can be certified for Catena-X through its marketplace – the only certification of DPP applications we found in the German-speaking countries, and a private one.
 
@@ -115,9 +115,9 @@ These specifications do not always agree with each other, and implementations re
 
 ## Public infrastructure: the EU registry
 
-The **EU DPP registry** has been live since 20 July 2026, under Implementing Regulation (EU) 2026/1778. It will record the unique identifiers of products, and customs check them at the border. Using it needs an EU Login and a qualified electronic seal. According to its user guide of September 2026, passports cannot be registered yet, because the semantic catalogue they are checked against does not exist for any product group, and batteries cannot be registered at all yet.
+The **EU DPP registry** has been live since 20 July 2026, under Implementing Regulation (EU) 2026/1778. It will record the unique identifiers of products, and customs check them at the border. Using it needs an EU Login and a qualified electronic seal; organisations can enrol now. Its user guide of September 2026 said that passports could not be registered yet, because the semantic catalogue they are checked against did not exist for any product group. On 30 October 2026, the Commission published the technical guidance for the registry, with semantic data resources for battery passport data; whether battery passports can be registered now, it has not said.
 
-The same Implementing Regulation foresees a **list of verified DPP service providers** in the registry. "Verified" means a check of identity under eIDAS, valid for at most three years – not a check of the service. Requirements for DPP service providers, possibly with certification, are to follow in a delegated act; it has not been adopted.
+The same Implementing Regulation foresees a **list of verified DPP service providers** in the registry. "Verified" means a check of identity under eIDAS, valid for at most three years – not a check of the service. Requirements for DPP service providers, possibly with certification, are to follow in a delegated act, which the Commission plans for Q2 2027.
 
 ## In Austria
 
@@ -132,7 +132,7 @@ The **[Plattform Industrie 4.0 Österreich](https://plattformindustrie40.at/digi
 
 > - **No open test suite for the passport API.** Several open implementations of EN 18222 exist, but no openly published test suite against which any of them can be checked. BatteryPass-Ready tests systems but does not publish its code; Eclipse OSS4DPP plans a test engine.
 > - **No quality mark for DPP service providers.** The delegated act with requirements for providers has not been adopted. Until then, every claim of conformity is the provider's own.
-> - **The EU registry** is live, but not yet open for the registration of passports.
+> - **The EU registry** is live and open for the enrolment of organisations. The Commission has not said whether passports can be registered yet.
 {: .open}
 
-This article gives an overview; it is not legal advice. It reflects the state of 18 October 2026. Numbers such as partners, entries and members are those published by each initiative at that time.
+This article gives an overview; it is not legal advice. It reflects the state of 11 December 2026 for EU acts, the registry and the CIRPASS-2 catalogue. Other numbers, such as partners and members, are those each initiative published in October 2026.

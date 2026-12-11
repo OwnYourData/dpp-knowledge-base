@@ -4,7 +4,7 @@ description: How the open repository dpp-criteria turns the ESPR and the harmoni
 section: Concepts
 order: 3
 audience: DPP service providers, developers, standardisation and compliance experts
-last_reviewed: 2026-10-16
+last_reviewed: 2026-12-11
 image: /assets/img/criterion-anatomy.svg
 image_alt: "Annotated YAML file of criterion DPP-ID-001: the statement and level (what applies), the basis with sources, clauses and kinds (where it comes from), target and method (who and how), and the check of type resolve with the catalogue rows it covers (the check)."
 image_caption: "One criterion, one file: what applies, where it comes from, who is checked how, and the check itself."
@@ -56,7 +56,7 @@ A criteria catalogue turns that prose into short, testable statements: *this* mu
 |---|---|
 | `criteria/` | the criteria, one YAML file each, grouped by area – identifiers, data model, API, data exchange, security, access and others |
 | `datapoints/` | the data points EU legal acts require or allow in a passport – for reference, not checked |
-| `services/` | one entry per DPP service in the daily checks |
+| `services/` | one entry per DPP service in the checks – from its operator or from our own research |
 | `soya/` | the SOyA structure with the SHACL shapes the passport is checked against |
 | `schema/` | JSON Schemas for criteria, data points and service entries |
 | `tests/` | test vectors for the schemas, the shapes and the path expressions |
@@ -71,13 +71,13 @@ The picture at the top shows criterion DPP-ID-001: *the product identifier resol
 1. **What applies.** The `statement` says in one or two sentences what must hold, paraphrasing the source. `level` is MUST, SHOULD or MAY.
 2. **Where it comes from.** `basis` names each legal act or standard, the exact clause and the kind of source.
 3. **Who and how.** `target` says what is checked – a published passport, a DPP service, or the economic operator. `method` says how: automatically from the public internet, automatically with test credentials from the operator, or by self-declaration.
-4. **The check.** `check` names one of nine check types and its parameters. `catalogue_ref` lists the rows of the requirements catalogue the criterion covers – several rows that lead to the same check share one criterion, so a requirement is never counted twice.
+4. **The check.** `check` names one of ten check types and its parameters. `catalogue_ref` lists the rows of the requirements catalogue the criterion covers – several rows that lead to the same check share one criterion, so a requirement is never counted twice.
 
 A criterion keeps its ID for good; a deleted ID is never reused. When its meaning changes, its `version` goes up.
 
 ## The criteria in numbers
 
-{% include figure.html src="/assets/img/criteria-numbers.svg" alt="Bar charts: 47 criteria, 23 with target passport for the DPP Linter, 23 with target service for the DPP Service Validator, 1 with target operator by self-declaration; 21 active and 26 proposed; check types http 17, shacl 13, resolve 5, tls 4, declaration 3, proof 2, did 1, links 1, html 1." caption="State of 16 October 2026. The target decides which tool runs a criterion." width="960" height="330" %}
+{% include figure.html src="/assets/img/criteria-numbers.svg" alt="Bar charts: 62 criteria, 32 with target passport for the DPP Linter, 29 with target service for the DPP Service Validator, 1 with target operator by self-declaration; 21 active and 41 proposed; check types http 19, shacl 17, declaration 7, resolve 6, tls 4, html 3, element_ids 2, proof 2, links 1, did 1." caption="State of 11 December 2026. The target decides which tool runs a criterion." width="960" height="330" %}
 
 | Check type | What it does |
 |---|---|
@@ -87,6 +87,7 @@ A criterion keeps its ID for good; a deleted ID is never reused. When its meanin
 | `tls` | checks the certificate, the TLS versions and the HTTP versions |
 | `proof`, `did` | verifies integrity proofs and the passport's hash; resolves and checks DIDs |
 | `links`, `html` | follows linked resources; checks that the readable view loads nothing from elsewhere |
+| `element_ids` | checks that the identifiers of the data elements are unique – at each level, as EN 18223 requires, and across the passport, as it recommends |
 | `declaration` | records a self-declaration with a link to evidence – never shown as *passed* |
 
 Each check type is implemented exactly once in the tools. A proposal that needs a new kind of check adds it to the tool in the same pull request.
@@ -118,7 +119,7 @@ Criteria ask whether a service or a passport **works** as the standards require.
 
 Each data point names the term used in the legal act, a paraphrased description, the attribute of EN 18223 where one exists, who provides it, how binding it is (`tier`, from *fixed* in every passport to *voluntary*), who may see it (`access`) and its source with clause.
 
-{% include figure.html src="/assets/img/datapoints-numbers.svg" alt="Bar charts: 229 data points – 79 construction products, 71 batteries, 56 ecodesign, 21 toys, 2 deforestation; access: 130 public, 61 left to the delegated act, 29 restricted to named actors, 9 where the act is silent." caption="State of 16 October 2026. The battery data points follow the Commission's guidance document on the battery passport, version 2.0 of 15 August 2026." width="960" height="330" %}
+{% include figure.html src="/assets/img/datapoints-numbers.svg" alt="Bar charts: 229 data points – 79 construction products, 71 batteries, 56 ecodesign, 21 toys, 2 deforestation; access: 130 public, 61 left to the delegated act, 29 restricted to named actors, 9 where the act is silent." caption="State of 11 December 2026. The battery data points follow the Commission's guidance document on the battery passport in version 2.0 of 15 August 2026; its version 4 of 19 November 2026 also lists 71 data points." width="960" height="330" %}
 
 One number stands out: for **61 of the 229 data points**, only a future delegated act will decide whether they are public or restricted to certain readers. Anyone building passport systems today has to keep access levels flexible – which is why the DPP Service classifies data per attribute instead of hard-coding who sees what. See [Role-based access to passport data]({{ '/role-based-access/' | relative_url }}).
 
@@ -128,5 +129,5 @@ One number stands out: for **61 of the 229 data points**, only a future delegate
 - **Add data points** – for legal acts or product groups not yet covered.
 - **List your DPP service** – so it is checked every day like any other; see the [DPP Service Validator]({{ '/dpp-service-validator/' | relative_url }}).
 
-> The numbers in this article reflect the repository on 16 October 2026. The catalogue grows with every merged pull request; the readable overviews in the repository always show the current state.
+> The numbers in this article reflect the repository on 11 December 2026. The catalogue grows with every merged pull request; the readable overviews in the repository always show the current state.
 {: .open}

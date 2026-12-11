@@ -4,7 +4,7 @@ description: The link on the product is the one part of a Digital Product Passpo
 section: Concepts
 order: 0.5
 audience: economic operators, product and packaging teams, developers
-last_reviewed: 2026-10-17
+last_reviewed: 2026-12-11
 image: /assets/img/identifier-anatomy.svg
 image_alt: "A unique product identifier in the GS1 Digital Link form: https://dpp.oydapp.eu/01/09520123456788/21/000002. The domain belongs to the economic operator and can be pointed at any custodian; 01 introduces the 14-digit product code (GTIN), whose last digit is a check digit; 21 introduces the serial number of one item. A data carrier – QR code, Data Matrix, NFC or RFID – holds only this link. The path also says what the passport describes: /01/ alone for a model, /01/…/10/… for a batch, /01/…/21/… for one item. Which of the three a product group needs is set by its delegated act; batteries need one passport per item."
 image_caption: "One web link on the product: your domain, the product code and – for one item – the serial number."
@@ -107,7 +107,7 @@ EN 18220:2026 deals with the carrier. In short:
 - **Size** depends on the amount of data, the module size and the printing process. A short link makes a smaller code – one more reason to keep domain and path short.
 - The carrier should be **easy to find and identify** as the passport's carrier, may be marked with a graphic symbol, and should take the accessibility needs of readers into account.
 
-Which carrier a product group must use, how it is laid out and where it sits is set by its delegated act (ESPR, Article 9). For batteries, a QR code is required on every battery from 18 February 2027, and for batteries with a passport it leads there.
+Which carrier a product group must use, how it is laid out and where it sits is set by its delegated act (ESPR, Article 9). For batteries, a QR code is required on every battery from 18 February 2027, and for batteries with a passport it leads there. A draft delegated act of 29 September 2026 would require that QR code to follow EN 18220:2026 and the battery's unique identifier EN 18219:2026, or their equivalent; it has not been adopted.
 
 **Selling online.** Where customers cannot hold the product, the ESPR requires the operator to give dealers and online marketplaces a digital copy of the data carrier or the identifier – on request, free of charge and within five working days (Article 10(3)).
 
@@ -122,8 +122,8 @@ Which carrier a product group must use, how it is laid out and where it sits is 
 
 ## Still open
 
-> - **The EU registry** records unique product identifiers and asks for `https` links that resolve at all times. According to its user guide of August 2026, passports could not yet be registered, because the semantic catalogue the registry checks against was not defined for any product group.
+> - **The EU registry** records unique product identifiers and asks for `https` links that resolve at all times. Its user guide of September 2026 said that passports could not yet be registered, because the semantic catalogue the registry checks against was not defined for any product group. Semantic data resources for battery passports followed on 30 October 2026; whether battery passports can be registered now, the Commission has not said.
 > - **Delegated acts** decide carrier, placement and granularity for each product group. Apart from batteries, none has been adopted yet.
 {: .open}
 
-This article explains the rules; it is not legal advice. It reflects the state of 17 October 2026.
+This article explains the rules; it is not legal advice. It reflects the state of 11 December 2026.

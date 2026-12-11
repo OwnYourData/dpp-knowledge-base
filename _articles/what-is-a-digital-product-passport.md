@@ -4,7 +4,7 @@ description: A digital record that travels with a product, reachable by scanning
 section: Basics
 order: 1
 audience: everyone new to the topic
-last_reviewed: 2026-10-16
+last_reviewed: 2026-12-11
 image: /assets/img/dpp-overview.svg
 image_alt: "A product carries a QR code. Scanning it yields the unique product identifier, a web link; resolving that link returns the digital product passport. The EU registry stores identifiers, not passport content."
 image_caption: "From product to passport: one scan, one web link, one passport."
@@ -105,7 +105,7 @@ How systems exchange passports is set by harmonised standards from CEN and CENEL
 | EN 18222:2026 | APIs for lifecycle management and search |
 | EN 18223:2026 | system interoperability and data model |
 
-Two further standards, EN 18239 on access rights and security and EN 18246 on authentication and integrity, followed in September 2026; they are not yet cited in the Official Journal.
+Two further standards, EN 18239 on access rights and security and EN 18246 on authentication and integrity, followed in September 2026; as of 11 December 2026, they are not cited in the Official Journal.
 
 ## When it becomes mandatory
 

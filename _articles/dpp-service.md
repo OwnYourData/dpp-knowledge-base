@@ -4,7 +4,7 @@ description: The open-source service that stores, versions and serves Digital Pr
 section: Tools
 order: 0
 audience: DPP service providers, developers, economic operators
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-11
 image: /assets/img/dpp-service-overview.svg
 image_alt: "Diagram: economic operators write to the DPP Service with requests signed by their own did:oyd; readers read the public part without an account, or more with a grant. The service checks signature and owner, binds content, applies access policies and grants, keeps an access log and versions, and stores passports in its own database or at a custodian under a mandate."
 image_caption: "What the DPP Service does between the operator who writes and the readers who read."
@@ -69,7 +69,7 @@ The whole contract is published as an OpenAPI description and rendered at [/api-
 
 ## Writing: signed, not shared secrets
 
-The public instance accepts a write only with a **bearer token the writer issues itself**: a JSON Web Token, valid for at most 15 minutes, signed with the document key of the writer's `did:oyd`. There is no account to create and no client secret that could leak. Each token is accepted **once**, so a client signs a fresh one for every call, and the token of a write names the exact request in the claim `rqh`. **From 1 December 2026, a write without `rqh` is refused.** Before it changes anything, the service records the request in a write log – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}).
+The public instance accepts a write only with a **bearer token the writer issues itself**: a JSON Web Token, valid for at most 15 minutes, signed with the document key of the writer's `did:oyd` – with EdDSA for an Ed25519 key, or with ES256 for a P-256 key, which can also be kept in a secure element or a hardware security module. The algorithm has to match the key of the DID, and the clocks of writer and service may differ by up to 60 seconds for `iat` and `exp`. There is no account to create and no client secret that could leak. Each token is accepted **once**, so a client signs a fresh one for every call, and the token of a write names the exact request in the claim `rqh`. **A write without `rqh` is refused.** Before it changes anything, the service records the request in a write log – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}).
 
 The service resolves the DID, checks the signature, and remembers who created each passport. **Only the DID that created a passport may change it.** Reading needs no token at all.
 

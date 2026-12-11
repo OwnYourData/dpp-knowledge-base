@@ -4,7 +4,7 @@ description: A passport has to be readable for the life of the product – often
 section: Concepts
 order: 2.5
 audience: economic operators, DPP service providers, compliance teams
-last_reviewed: 2026-10-17
+last_reviewed: 2026-12-11
 image: /assets/img/custody-roles.svg
 image_alt: "Four roles. The economic operator is responsible for the passport, holds its keys and owns the domain on the product – with the DPP Manager. It submits the passport to the DPP Service of OwnYourData, which offers the EN 18222 API, the index, access classes and grants. It signs a mandate for the custodian – one passport, one collection, at most 90 days, revocable – and the DPP Service writes under that mandate. The custodian, the data intermediary of DID FlexCo, keeps the passport in the operator's collection and answers the link on the product, which readers open. Dashed: a back-up provider keeping a second copy, not appointed for these passports yet. Both providers act on the operator's behalf; the responsibility stays with the operator."
 image_caption: "Who does what. Dashed: not in place yet."
@@ -116,7 +116,7 @@ Both laws expect this case. The ESPR requires the passport to stay available aft
 ## Still open
 
 > - **A back-up provider** for the passports served here is not appointed yet. The replication between two custodians is possible with the EN 18222 API, but not set up.
-> - **Rules for DPP service providers.** The ESPR lets the Commission set requirements that DPP service providers have to meet, and where appropriate a certification scheme. The Commission plans that delegated act for 2027. The EU registry already foresees a list of verified providers, but no procedure behind it yet.
+> - **Rules for DPP service providers.** The ESPR lets the Commission set requirements that DPP service providers have to meet, and where appropriate a certification scheme. The Commission plans that delegated act for Q2 2027 and guidelines for Q3 2027. The EU registry already foresees a list of verified providers, but no procedure behind it yet.
 {: .open}
 
-This article explains the rules and how the tools here apply them; it is not legal advice. It reflects the state of 17 October 2026.
+This article explains the rules and how the tools here apply them; it is not legal advice. It reflects the state of 11 December 2026.
