@@ -4,7 +4,7 @@ description: The laws say that there will be passports, and the standards say ho
 section: Basics
 order: 3.5
 audience: product and compliance teams, DPP service providers, developers, researchers
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-16
 image: /assets/img/research-landscape.svg
 image_alt: "Five groups. Specifications say what a passport looks like: the European standards EN 18216 and EN 18219 to 18223 from CEN/CENELEC JTC 24, the Asset Administration Shell release 26-01 of the IDTA, the GS1 Digital Link, the UN Transparency Protocol 0.8, W3C Verifiable Credentials 2.0, and OPC 30450-1, still a release candidate. EU projects try it out at scale: CIRPASS-2 with 49 partners and 13 pilots, CE-RISE, Catena-X and Eclipse Tractus-X, and Eclipse OSS4DPP, which has not launched yet. Tests and reference data: the BatteryPass-Ready test environment, the CIRPASS-2 test environment, the battery data model 2.0.1, the CIRPASS-2 ontologies and the UNTP playground. Public infrastructure: the EU DPP registry, live since 20 July 2026; registering passports and rules for DPP service providers are still pending. In Austria: the lighthouse projects PACE-DPP, where the tools of this knowledge base come from, and PASSAT, coordinated by AIT from 2025 to 2028, the Plattform Industrie 4.0 Österreich and the demonstrator of GS1 Austria."
 image_caption: "Who works on what. Framed: the main reference in its group. Dashed: planned, pending or not yet open."
@@ -47,7 +47,7 @@ related:
 - **In Austria,** PACE-DPP and PASSAT are the two lighthouse projects for the passport. The tools in this knowledge base come from PACE-DPP.
 </div>
 
-This article is about projects and initiatives, not about DPP services: who researches, tests and specifies the passport, and what they publish that others can use. It reflects the state of October 2026 and is a selection, not a complete list.
+This article is about projects and initiatives, not about DPP services: who researches, tests and specifies the passport, and what they publish that others can use. It reflects the state of December 2026 and is a selection, not a complete list.
 
 ## At a glance
 
@@ -74,7 +74,7 @@ This article is about projects and initiatives, not about DPP services: who rese
 - the **reference architecture**, with roles, building blocks and recommendations – how our tools fit into it is shown in [CIRPASS-2 reference architecture]({{ '/reference-architecture/' | relative_url }});
 - an **open-source test environment** under Apache-2.0, with a mock of the EU registry, a validator and a renderer ([Zenodo](https://doi.org/10.5281/zenodo.20749604));
 - **ontologies** for passport data, with SHACL views per access level, so that a check can tell what each group of readers may see ([documentation](https://cirpass-2.github.io/ontologies-docs/));
-- a **catalogue of open-source DPP software** – 53 entries on 11 December 2026, with an open form for new ones – and a **Community of Practice**, mostly providers of DPP software and services.
+- a **catalogue of open-source DPP software** – 58 entries on 16 December 2026, with an open form for new ones; five of them are ours: the OwnYourData DPP Service with the DPP Manager, the OwnYourData DPP Conformance Toolkit, DIDlint, SOyA and OYDID – and a **Community of Practice**, mostly providers of DPP software and services.
 
 CIRPASS-2 has also surveyed the field itself. Its report [DPP Standardisation Initiatives & Projects around the World](https://zenodo.org/records/20849016) is wider than this article and covers initiatives outside Europe.
 
@@ -135,4 +135,4 @@ The **[Plattform Industrie 4.0 Österreich](https://plattformindustrie40.at/digi
 > - **The EU registry** is live and open for the enrolment of organisations. The Commission has not said whether passports can be registered yet.
 {: .open}
 
-This article gives an overview; it is not legal advice. It reflects the state of 11 December 2026 for EU acts, the registry and the CIRPASS-2 catalogue. Other numbers, such as partners and members, are those each initiative published in October 2026.
+This article gives an overview; it is not legal advice. It reflects the state of 11 December 2026 for EU acts and the registry, and of 16 December 2026 for the CIRPASS-2 catalogue. Other numbers, such as partners and members, are those each initiative published in October 2026.

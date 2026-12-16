@@ -4,7 +4,7 @@ description: A hash in the passport identifier shows that the content was not ch
 section: Concepts
 order: 1.5
 audience: economic operators, DPP service providers, developers, anyone who verifies passports
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-16
 image: /assets/img/operator-signature.svg
 image_alt: "Three steps. 1 Sign: the economic operator fetches the public part of its passport in the full representation without a token and signs it as a compact JWS with the document key of its own DID – alg EdDSA, kid DID#key-doc. 2 Submit: PUT /dpp/v1/dpps/{dppId}/signature with a fresh token of the owner; the DPP Service checks the form, that the signer is the owner, the signature against the DID as resolved now, and that the payload is the passport as delivered now. 3 Verify: a reader asks with Accept: application/jose and representation=full, gets the JWS, checks it against the operator's DID and compares it with the passport. Below, the states in the header X-DPP-Signature-State: none, signed, pending after every write, stale when the key no longer verifies; every version keeps the signature it had."
 image_caption: "Sign, submit, verify. The service keeps the signature but never signs itself."
@@ -83,7 +83,7 @@ Content-Type: application/jose
 <compact JWS>
 ```
 
-Like every token for the service, this one is accepted once. Submitting a signature is a write, so the token also names this request in the claim `rqh`; a token without it is refused – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}).
+Like every token for the service, this one is accepted once and is signed with the owner's document key – EdDSA for an Ed25519 key, ES256 for a P-256 key. The signature on the passport itself is always EdDSA, as in the header above. Submitting a signature is a write, so the token also names this request in the claim `rqh`; a token without it is refused – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}).
 
 The service checks, in this order: that the JWS is compact and has the header above; that the token is the owner's – the DID that created the passport – and that the DID in `kid` is the same; that the signature verifies with that DID's document key as resolved now; and that the payload is the passport as it is delivered now.
 
@@ -173,4 +173,4 @@ In the [DPP Linter]({{ '/dpp-linter/' | relative_url }}), DPP-SEC-002 checks tha
 > - **Who the signer is.** The signature shows which DID signed. That this DID belongs to a particular company needs a credential from a trusted body, which is not attached yet.
 {: .open}
 
-This article explains how the DPP Service handles the economic operator's signature; it is not legal advice. It reflects the state of 11 December 2026.
+This article explains how the DPP Service handles the economic operator's signature; it is not legal advice. It reflects the state of 16 December 2026.

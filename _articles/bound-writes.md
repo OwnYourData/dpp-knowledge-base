@@ -4,7 +4,7 @@ description: Every token that changes a passport names the one request it was ma
 section: Concepts
 order: 1.7
 audience: economic operators, developers of DPP clients, DPP service providers
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-16
 image: /assets/img/bound-writes.svg
 image_alt: "Four steps. 1 Token: the writer signs a token with the document key of its own DID – audience this service, at most 15 minutes, a jti accepted once, and the claim rqh, a hash of method, request-target and body. 2 Request: the service compares rqh with the request before anything happens; a token that names another request is refused with 401. 3 Write log: an entry 'request' is written before anything changes, an entry 'outcome' when the request ends; entries are only ever added. 4 Check: the operator exports the entries of a passport, and the owner checks them with bin/verify_writes and the public keys of the signers. Banner: a write without rqh is refused."
 image_caption: "The token names its request, the log keeps it, the owner checks it."
@@ -22,6 +22,12 @@ further:
   - title: Identifiers, version chain and integrity
     url: "https://github.com/OwnYourData/dpp-service-public/blob/main/docs/Integrity.md"
     what: section 11, every change bound to its author
+  - title: Signing a token
+    url: "https://github.com/OwnYourData/dpp-service-public/blob/main/docs/EXAMPLES.md"
+    what: a token with an Ed25519 key (EdDSA) and with a P-256 key (ES256), step by step
+  - title: Running the service stand-alone
+    url: "https://github.com/OwnYourData/dpp-service-public/blob/main/docs/Standalone.md"
+    what: the rules for tokens with signature checking switched on
   - title: DPP Service API
     url: "/api-docs/index.html"
     what: the bearer token and WWW-Authenticate
@@ -57,12 +63,14 @@ Every request to the DPP Service that needs a token – every write, and every r
 
 | Claim | What it says |
 |---|---|
-| `iss` | the caller's `did:oyd`; the token is signed with the document key of that DID – EdDSA for an Ed25519 key, ES256 for a P-256 key, which can also be kept in a secure element or a hardware security module; the algorithm has to match the key |
+| `iss` | the caller's `did:oyd`; the token is signed with the document key of that DID |
 | `aud` | this service, so the token is valid nowhere else |
-| `iat` | when the token was issued |
-| `exp` | at most 15 minutes after it was issued; for `iat` and `exp`, the clocks of caller and service may differ by up to 60 seconds |
+| `iat` | when the token was issued; it may lie up to 60 seconds ahead of the service's clock |
+| `exp` | at most 15 minutes after it was issued, again with 60 seconds of tolerance |
 | `jti` | a unique value. The service accepts each token **once** and refuses the same `iss` and `jti` again until the token has expired, so a client signs a fresh token for every call |
 | `rqh` | on writes: the request the token was made for (see below) |
+
+The algorithm is the one that belongs to the document key: **EdDSA** for an Ed25519 key, **ES256** for a P-256 key – which can also be kept in a secure element or a hardware security module – with the signature as `r || s`, not DER. Any other algorithm, and any other pairing of algorithm and key, is refused. These are the rules of the open-source DPP Service whenever signature checking is on; [EXAMPLES.md](https://github.com/OwnYourData/dpp-service-public/blob/main/docs/EXAMPLES.md) shows how to sign a token with either key.
 
 Without a valid token, the service answers `401` and says which scheme it expects in `WWW-Authenticate`: `Bearer` when no token was sent, `Bearer error="invalid_token"` when a token was sent and refused – also when it was already used. A token that holds but does not allow the request – a passport of another owner, or a data element beyond the reader's access classes – is answered with `403`.
 
@@ -118,7 +126,8 @@ bundle exec ruby bin/verify_writes writes.jsonl
 
 `bin/verify_writes`, part of the open-source DPP Service, checks for every write:
 
-- that the token verifies with the key of its issuer, and names the issuer, `jti` and `rqh` the entry records;
+- that the token verifies with the document key of its issuer, with the algorithm that belongs to that key – EdDSA for an Ed25519 key, ES256 with the signature as `r || s` for a P-256 key. Any other pairing fails, and the finding gives the reason;
+- that the token names the issuer, `jti` and `rqh` the entry records;
 - that `rqh` is the hash of the recorded method, target and body digest;
 - that the write happened within the lifetime of its token.
 
@@ -166,4 +175,4 @@ A bound entry shows that the holder of the issuer's key asked for this request, 
 > - **The export comes from the operator.** The owner asks the operator of the service for it; the API does not hand out the log.
 {: .open}
 
-This article explains how the DPP Service binds and records writes; it is not legal advice. It reflects the state of 11 December 2026.
+This article explains how the DPP Service binds and records writes; it is not legal advice. It reflects the state of 16 December 2026.
