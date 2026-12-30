@@ -4,7 +4,7 @@ description: The terms that come up again and again around Digital Product Passp
 section: Basics
 order: 5
 audience: everyone working with Digital Product Passports
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-30
 image: /assets/img/glossary-map.svg
 image_alt: "A product, as model, batch or item, carries a data carrier such as a QR code. It holds the unique product identifier, a web link, which leads to the passport with its DPP identifier, header and data elements, kept by a custodian. The economic operator writes through the lifecycle API of a DPP service. The EU DPP registry records the identifiers and where each passport is kept. Readers get the public part, and more according to access class and access grant."
 image_caption: "How the main terms fit together."
@@ -67,6 +67,9 @@ CIRPASS-2
 Content binding
 : Recording a hash of a passport's content in the signed log of its DPP identifier, so that anyone can check that what they receive is what the operator published. See [Public availability]({{ '/public-availability/' | relative_url }}).
 
+Content specification
+: A release of rules a passport follows. In the Semantic Data Artifacts of the EU registry, a passport lists them in `contentSpecificationIds` – the core, its product group and its subgroup, each as an address such as `…/semantics/core/2.0.0`. The registry picks the schemas it checks the passport against by them. See [Battery passport]({{ '/battery-passport/' | relative_url }}).
+
 Controlled part
 : The part of a passport with every attribute that is not public. It is handed out only to readers whose access class allows it. If it cannot be read at the custodian, the DPP Service returns the public part and says why in the response header `X-DPP-Controlled-Part`. Its counterpart is the *public part*.
 
@@ -102,6 +105,9 @@ DPP service
 DPP service provider
 : A company that keeps or serves passports on behalf of an economic operator. The Commission plans a delegated act with requirements for such providers for Q2 2027, and guidelines for Q3 2027.
 
+DPP status
+: Whether a passport is in force. EN 18223 names the attribute `dppStatus`; in release 2.0.0 of the Semantic Data Artifacts of the EU registry its values are the codes `validStatus` and `invalidStatus`.
+
 ## E
 
 Economic operator
@@ -119,7 +125,7 @@ EU DPP registry
 ## G
 
 Granularity
-: Whether a passport describes a product **model**, a **batch** or a single **item**. The delegated act for a product group decides which.
+: Whether a passport describes a product **model**, a **batch** or a single **item**. The delegated act for a product group decides which. For batteries, the EU registry accepts only the item level.
 
 GS1 Digital Link
 : A web address that carries GS1 keys, such as the product code after `/01/` and the serial number after `/21/`. Often used as the unique product identifier. See [QR code, GS1 Digital Link and unique identifiers]({{ '/product-identifiers/' | relative_url }}).
@@ -160,6 +166,9 @@ Public part
 
 ## S
 
+Semantic Data Artifacts
+: The format of passports as the EU registry reads them: JSON Schemas, SHACL shapes, JSON-LD contexts and controlled vocabularies, per product group and subgroup and per view, published by the Commission under CC BY 4.0. Release 2.0.0 of 17 December 2026 covers batteries.
+
 Signature of the economic operator
 : A JSON Web Signature with the key of the economic operator's own DID over the public part of a passport. It shows who stands behind the content; the hash in the passport identifier shows that the content is unchanged. See [The economic operator's signature on a passport]({{ '/operator-signature/' | relative_url }}).
 
@@ -170,6 +179,11 @@ SOyA
 
 Unique product identifier (UPI)
 : A string that identifies a product and at the same time works as a web link to its passport. Covered by EN 18219. See [QR code, GS1 Digital Link and unique identifiers]({{ '/product-identifiers/' | relative_url }}).
+
+## V
+
+View
+: In the Semantic Data Artifacts of the EU registry, a part of a passport checked on its own, by who may read it. For batteries there are four: the public view, two restricted views for the model data – for persons with a legitimate interest and authorities, and for notified bodies, market surveillance and the Commission – and a view for the data of the individual battery.
 
 ## W
 

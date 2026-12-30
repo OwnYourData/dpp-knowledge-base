@@ -4,7 +4,7 @@ description: Enter the link from a product's QR code and see, criterion by crite
 section: Tools
 order: 2
 audience: economic operators, DPP service providers, developers
-last_reviewed: 2026-10-16
+last_reviewed: 2026-12-30
 image: /assets/img/dpplint-how.svg
 image_alt: "Diagram: a product identifier goes into the DPP Linter, which retrieves the passport like a phone and checks the data model, the identifiers and the integrity against the open criteria of dpp-criteria. Each criterion ends as passed, warning, failed or skipped with a reason."
 image_caption: "What the DPP Linter does with a product identifier."
@@ -71,12 +71,16 @@ A passport that is not published yet can be sent as JSON with `POST /api/v1/vali
 
 | Area | What the linter does |
 |---|---|
-| **Retrieval** | requests the product identifier like a scanning phone, without credentials, and checks that a passport comes back – as JSON for software and as HTML for people |
+| **Retrieval** | requests the product identifier like a scanning phone, without credentials, and checks that a passport comes back – as JSON for software and as HTML for people. If the JSON answer is the compressed representation, it also requests the full one itself |
 | **Data model** | checks the passport against the EN 18223:2026 data model, using SHACL shapes in SOyA |
 | **Identifiers** | checks the product identifier against the schemes of EN 18219:2026, and has decentralised identifiers checked by [DID Lint](https://didlint.ownyourdata.eu) |
 | **Integrity** | verifies proofs in the passport and compares the content with the hash in the passport's DID document |
 
 Which checks apply is decided per criterion. A battery-specific criterion, for example, is skipped for a lamp – with the reason *not applicable*.
+
+**Battery passports and the EU registry.** On 30 December 2026, the linter checks battery passports against the Semantic Data Artifacts of the EU registry, releases 2.0.0 and 1.0.0. It recognises them by `contentSpecificationIds`: a passport that names the batteries specification of a release is validated against the JSON Schema of its public view, together with the schema of the subgroup it names – electric-vehicle, light-transport or industrial batteries (DPP-BAT-002). In release 2.0.0, coded values such as units and chemistry have to be codes of their vocabulary; each finding names the place in the passport and the Commission's message code. Five further criteria, **DPP-REG-025 to DPP-REG-029**, check what the registry requires of the passport it fetches: complete and current content specifications, the compressed representation without a parameter, at most three redirects and none from HTTPS to HTTP, at most 5 MB, and the product identifier in the passport. All six are *proposed* and do not count yet.
+
+**Compressed and full.** Without a parameter, an EN 18222 service answers in the compressed representation. If that is what the product identifier returns, the linter requests the full representation itself (`representation=full`) and checks the integrity binding, the linked resources and the element identifiers on it; all other criteria check the passport as delivered.
 
 {% include figure.html src="/assets/img/screens/dpplint-criteria.png" alt="Screenshot of rows from the criteria table: DPP-INT-005, DPP-ROL-016, DPP-SEC-002 (integrity of the passport version is verifiable) and DPP-SEC-014 passed; DPP-BAT-002 skipped as not applicable; DPP-CRT-003 skipped as not evaluated because no shapes are available yet." caption="Passed, and skipped with a reason: the integrity check DPP-SEC-002 passes for our example passport; the battery criterion does not apply to a lamp." screenshot=true width="1476" height="642" %}
 
@@ -97,5 +101,5 @@ The same criteria are used by the [DPP Service Validator](https://ownyourdata.gi
 
 ## What the linter cannot tell you
 
-> The results state how many automated checks a passport passed. They are not a certification and do not establish a presumption of conformity. Product-specific content – what a delegated act requires for a particular product group – can only be checked once machine-readable shapes for that group exist; until then such criteria are skipped as *not evaluated*.
+> The results state how many automated checks a passport passed. They are not a certification and do not establish a presumption of conformity. Product-specific content – what a delegated act requires for a particular product group – can only be checked once machine-readable rules for that group exist; for batteries, the Commission's Semantic Data Artifacts are such rules, for other groups the criteria are skipped as *not evaluated*.
 {: .open}

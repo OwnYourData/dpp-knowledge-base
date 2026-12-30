@@ -4,7 +4,7 @@ description: The link on the product is the one part of a Digital Product Passpo
 section: Concepts
 order: 0.5
 audience: economic operators, product and packaging teams, developers
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-30
 image: /assets/img/identifier-anatomy.svg
 image_alt: "A unique product identifier in the GS1 Digital Link form: https://dpp.oydapp.eu/01/09520123456788/21/000002. The domain belongs to the economic operator and can be pointed at any custodian; 01 introduces the 14-digit product code (GTIN), whose last digit is a check digit; 21 introduces the serial number of one item. A data carrier – QR code, Data Matrix, NFC or RFID – holds only this link. The path also says what the passport describes: /01/ alone for a model, /01/…/10/… for a batch, /01/…/21/… for one item. Which of the three a product group needs is set by its delegated act; batteries need one passport per item."
 image_caption: "One web link on the product: your domain, the product code and – for one item – the serial number."
@@ -122,8 +122,8 @@ Which carrier a product group must use, how it is laid out and where it sits is 
 
 ## Still open
 
-> - **The EU registry** records unique product identifiers and asks for `https` links that resolve at all times. Its user guide of September 2026 said that passports could not yet be registered, because the semantic catalogue the registry checks against was not defined for any product group. Semantic data resources for battery passports followed on 30 October 2026; whether battery passports can be registered now, the Commission has not said.
+> - **The EU registry** records unique product identifiers and asks for `https` links of at most 2,000 characters that resolve at all times, within at most three redirects. Its user guide of 17 December 2026 describes the registration of battery passports at item level; in the version for testing, the content of a passport is not checked yet.
 > - **Delegated acts** decide carrier, placement and granularity for each product group. Apart from batteries, none has been adopted yet.
 {: .open}
 
-This article explains the rules; it is not legal advice. It reflects the state of 11 December 2026.
+This article explains the rules; it is not legal advice. It reflects the state of 30 December 2026.
