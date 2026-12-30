@@ -4,7 +4,7 @@ description: How anyone gets from the code on a product to its passport – with
 section: Concepts
 order: 1
 audience: economic operators, DPP service providers, developers
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-30
 image: /assets/img/public-access-paths.svg
 image_alt: "Diagram: three ways to the same passport – scanning the product, asking a DPP service, or resolving the passport identifier – all lead to the custodian, which returns a readable page to a browser and JSON to software. The passport's DID document carries a hash of the JSON for checking."
 image_caption: "Three ways in, one passport. Which form comes back depends only on what the client asks for."
@@ -61,7 +61,7 @@ It follows the GS1 Digital Link pattern: `01` is followed by the product code, `
 
 {% include figure.html src="/assets/img/screens/passport-on-phone.png" alt="Screenshot of the passport page on a phone: the heading LUM-A60-827-806, the section 'About this passport' with product identifier, passport identifier, granularity, status, last updated, economic operator and schema version, followed by the product identification." caption="The same link, opened on a phone. No app, no login." screenshot=true maxwidth="360" width="585" height="1335" %}
 
-Software asks the same address for JSON and receives the passport as defined in EN 18223:2026:
+Software asks the same address for JSON. The custodian's host answers, on 30 December 2026, with the passport in the full representation of EN 18223:2026:
 
 ```sh
 curl -H "Accept: application/json" https://dpp.oydapp.eu/01/09520123456788/21/000002
@@ -105,24 +105,25 @@ Not every operator uses a custodian. Without one, the DPP Service keeps the pass
 curl https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002
 ```
 
-The answer depends only on what the client asks for, and nothing is redirected:
+The answer depends only on what the client asks for, and nothing is redirected. On 30 December 2026 the carrier host answers:
 
-| `Accept` | Answer |
+| Request | Answer |
 |---|---|
-| none, `*/*` or `application/json` | the passport as JSON, in the full representation |
+| `Accept` none, `*/*` or `application/json` | the passport as JSON, in the **compressed representation** of EN 18222:2026 – the answer the API gives without a parameter |
+| the same, with `?representation=full` | the passport as JSON in the **full representation** of EN 18223:2026, with its `elements` |
 | `text/html` first | the same passport as a page for people, without scripts or cookies |
-| `application/jose` first | the [signature of the economic operator]({{ '/operator-signature/' | relative_url }}), where it covers that JSON |
+| `application/jose` first, with `?representation=full` | the [signature of the economic operator]({{ '/operator-signature/' | relative_url }}), where it covers the full JSON. Without the parameter the answer is the compressed JSON, which is not signed |
 
 ```sh
 curl -H 'Accept: application/jose, application/json;q=0.5' \
-  https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002
+  'https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002?representation=full'
 ```
 
-Every answer carries `Vary: Accept`. The public part needs no token; a reader with access rights presents one, as on the API.
+Every answer names `Accept` in its `Vary` header. The public part needs no token; a reader with access rights presents one, as on the API.
 
 **Your own name works the same way.** An operator with its own domain points a name at the DPP Service by a CNAME record, just as it would at a custodian, and the service answers on it once it is set up for that name. The DPP Manager proposes the carrier host from version 0.1.13: for a passport without a custodian, the product identifier of a new passport starts with `https://id.ownyourdata.eu/01/`, and the passport page warns when an identifier is on a host the service does not answer on.
 
-**Where it does not reach.** Identifiers on `dpp.oydapp.eu` belong to the custodian's host. A passport the DPP Service keeps itself does not resolve there today.
+**Where it does not reach.** Identifiers on `dpp.oydapp.eu` belong to the custodian's host. A passport the DPP Service keeps itself does not resolve there today, and the compressed answer described above is the carrier host's: on 30 December 2026 the custodian's host answers JSON in the full representation.
 
 ## Check what you received
 
@@ -144,6 +145,8 @@ Three ways to do the check:
 - the **DPP Linter** does it for any product identifier you enter;
 - `bin/verify_dpp <product identifier>` from the open-source DPP Service does it on the command line, using nothing but public web requests;
 - the DPP Service reports the hash and whether it is committed in the response headers `X-DPP-Payload-Hash` and `X-DPP-Commit-State`.
+
+The hash covers the **full representation**. On the carrier host of the DPP Service, which answers in the compressed one without a parameter, hash the answer to `?representation=full`; the DPP Linter and `bin/verify_dpp` ask for it themselves. The header `X-DPP-Payload-Hash` names the hash of the full representation on both answers.
 
 The hash shows that the content is unchanged – not who stands behind it. For that, the economic operator can sign the passport with the key of its own identity; see [The economic operator's signature on a passport]({{ '/operator-signature/' | relative_url }}).
 

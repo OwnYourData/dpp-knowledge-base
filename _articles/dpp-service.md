@@ -4,7 +4,7 @@ description: The open-source service that stores, versions and serves Digital Pr
 section: Tools
 order: 0
 audience: DPP service providers, developers, economic operators
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-30
 image: /assets/img/dpp-service-overview.svg
 image_alt: "Diagram: economic operators write to the DPP Service with requests signed by their own did:oyd; readers read the public part without an account, or more with a grant. The service checks signature and owner, binds content, applies access policies and grants, keeps an access log and versions, and stores passports in its own database or at a custodian under a mandate."
 image_caption: "What the DPP Service does between the operator who writes and the readers who read."
@@ -93,7 +93,7 @@ The service can work in two ways:
 - **Stand-alone**, with passports in its own PostgreSQL database. Nothing else is needed; the [stand-alone guide](https://github.com/OwnYourData/dpp-service-public/blob/main/docs/Standalone.md) sets it up, also as a container.
 - **With a custodian.** The passport is kept by a separate hosting service, under a **mandate** the operator signs: one statement naming one passport, one storage place and a lifetime. The custodian also serves the public part on the link printed on the product. Moving to another custodian changes neither the passport identifier nor the printed link.
 
-The public instance mostly uses the second way. Its custodian is the data intermediary of **DID FlexCo**, an organisation separate from OwnYourData, so that the party serving the API and the party holding the data are not the same. A passport of an operator without a custodian stays in the service's own database, and its printed identifier is answered on the carrier host `id.ownyourdata.eu` – see [Public availability]({{ '/public-availability/' | relative_url }}).
+The public instance mostly uses the second way. Its custodian is the data intermediary of **DID FlexCo**, an organisation separate from OwnYourData, so that the party serving the API and the party holding the data are not the same. A passport of an operator without a custodian stays in the service's own database, and its printed identifier is answered on the carrier host `id.ownyourdata.eu` – see [Public availability]({{ '/public-availability/' | relative_url }}). On 30 December 2026 that host answers JSON as the API does: in the compressed representation without a parameter, in the full one with `representation=full`. A passport that names release 2.0.0 or later of the Commission's Semantic Data Artifacts in `contentSpecificationIds` is compressed in the form those artefacts expect – see [Battery passport]({{ '/battery-passport/' | relative_url }}).
 
 ## The public instance
 
@@ -102,6 +102,7 @@ The public instance mostly uses the second way. Its custodian is the data interm
 | Base address | `https://dpp-service.ownyourdata.eu/dpp/v1` |
 | API description | [/api-docs](/api-docs/index.html) |
 | Discovery | [/.well-known/dpp-service](/.well-known/dpp-service) – the service's DID, the token audience, the issuers it trusts for authorities and its carrier hosts |
+| Carrier host | `https://id.ownyourdata.eu` – the printed identifiers of passports without a custodian |
 | Daily checks | [DPP Service Validator results](https://ownyourdata.github.io/dpp-validator/) |
 
 The instance is checked every day by the [DPP Service Validator]({{ '/dpp-service-validator/' | relative_url }}) – the same checks any other listed service goes through.

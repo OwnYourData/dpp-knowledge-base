@@ -59,16 +59,19 @@ Battery passport
 ## C
 
 Carrier host
-: A host name on which a DPP service answers the product identifiers printed on products, separate from the host of its API. The public instance uses `id.ownyourdata.eu` for passports without a custodian. See [Public availability]({{ '/public-availability/' | relative_url }}).
+: A host name on which a DPP service answers the product identifiers printed on products, separate from the host of its API. The public instance uses `id.ownyourdata.eu` for passports without a custodian; on 30 December 2026 it answers JSON in the compressed representation unless `representation=full` asks for the full one. See [Public availability]({{ '/public-availability/' | relative_url }}).
 
 CIRPASS-2
 : The EU project that prepares the Digital Product Passport for use at scale. Its reference architecture describes the roles and building blocks of a complete DPP system. See [CIRPASS-2 reference architecture]({{ '/reference-architecture/' | relative_url }}).
+
+Compressed representation
+: The form in which an EN 18222 service returns a passport when no parameter asks otherwise: the data elements keyed by their identifiers, without the descriptive structure in `elements` of the full representation. It is derived from the full representation and is covered neither by the hash in the DPP identifier nor by the signature of the economic operator. The EU registry reads passports in this form. See [Public availability]({{ '/public-availability/' | relative_url }}).
 
 Content binding
 : Recording a hash of a passport's content in the signed log of its DPP identifier, so that anyone can check that what they receive is what the operator published. See [Public availability]({{ '/public-availability/' | relative_url }}).
 
 Content specification
-: A release of rules a passport follows. In the Semantic Data Artifacts of the EU registry, a passport lists them in `contentSpecificationIds` – the core, its product group and its subgroup, each as an address such as `…/semantics/core/2.0.0`. The registry picks the schemas it checks the passport against by them. See [Battery passport]({{ '/battery-passport/' | relative_url }}).
+: A release of rules a passport follows. In the Semantic Data Artifacts of the EU registry, a passport lists them in `contentSpecificationIds` – the core, its product group and its subgroup, each as an address such as `…/semantics/core/2.0.0`. The registry picks the schemas it checks the passport against by them. From 30 December 2026, the DPP Service of OwnYourData compresses a passport that names the core of release 2.0.0 or later in the form the artefacts expect. See [Battery passport]({{ '/battery-passport/' | relative_url }}).
 
 Controlled part
 : The part of a passport with every attribute that is not public. It is handed out only to readers whose access class allows it. If it cannot be read at the custodian, the DPP Service returns the public part and says why in the response header `X-DPP-Controlled-Part`. Its counterpart is the *public part*.
@@ -106,7 +109,7 @@ DPP service provider
 : A company that keeps or serves passports on behalf of an economic operator. The Commission plans a delegated act with requirements for such providers for Q2 2027, and guidelines for Q3 2027.
 
 DPP status
-: Whether a passport is in force. EN 18223 names the attribute `dppStatus`; in release 2.0.0 of the Semantic Data Artifacts of the EU registry its values are the codes `validStatus` and `invalidStatus`.
+: Whether a passport is in force. EN 18223 names the attribute `dppStatus`; in release 2.0.0 of the Semantic Data Artifacts of the EU registry its values are the codes `validStatus` and `invalidStatus`. The DPP Service of OwnYourData gives these codes in the compressed representation of a passport that names that release; its full representation keeps `Active` and `Archived`.
 
 ## E
 
@@ -121,6 +124,11 @@ ESPR
 
 EU DPP registry
 : The Commission's registry, live since 20 July 2026. It records unique identifiers and where each passport is kept – not the passport content.
+
+## F
+
+Full representation
+: The form of a passport defined in EN 18223:2026, with each data element as an object in `elements`. An EN 18222 service returns it with `representation=full`. The hash in the DPP identifier and the signature of the economic operator cover this form. See [Public availability]({{ '/public-availability/' | relative_url }}).
 
 ## G
 

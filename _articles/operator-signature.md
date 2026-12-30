@@ -4,7 +4,7 @@ description: A hash in the passport identifier shows that the content was not ch
 section: Concepts
 order: 1.5
 audience: economic operators, DPP service providers, developers, anyone who verifies passports
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-30
 image: /assets/img/operator-signature.svg
 image_alt: "Three steps. 1 Sign: the economic operator fetches the public part of its passport in the full representation without a token and signs it as a compact JWS with the document key of its own DID – alg EdDSA, kid DID#key-doc. 2 Submit: PUT /dpp/v1/dpps/{dppId}/signature with a fresh token of the owner; the DPP Service checks the form, that the signer is the owner, the signature against the DID as resolved now, and that the payload is the passport as delivered now. 3 Verify: a reader asks with Accept: application/jose and representation=full, gets the JWS, checks it against the operator's DID and compares it with the passport. Below, the states in the header X-DPP-Signature-State: none, signed, pending after every write, stale when the key no longer verifies; every version keeps the signature it had."
 image_caption: "Sign, submit, verify. The service keeps the signature but never signs itself."
@@ -56,7 +56,7 @@ The standards point to the remedy. EN 18219:2026 describes the economic operator
 The signature is a **JSON Web Signature in the compact serialization** (RFC 7515):
 
 - **Header:** `alg` is `EdDSA`; `kid` is `<DID>#key-doc`, the document key of the economic operator's DID.
-- **Payload:** the passport itself – its public part in the **full representation**, exactly as a reader without access rights receives it. Two payloads count as the same if their JSON canonicalization (RFC 8785) is the same, so the order of keys and whitespace do not matter.
+- **Payload:** the passport itself – its public part in the **full representation**, exactly as a reader without access rights receives it with `representation=full`. Two payloads count as the same if their JSON canonicalization (RFC 8785) is the same, so the order of keys and whitespace do not matter.
 - **Media type:** `application/jose`. The payload is the passport, not a Verifiable Credential.
 
 What the signature covers, and what not:
@@ -66,14 +66,14 @@ What the signature covers, and what not:
 | the current version of the public part, in the full representation | yes |
 | the controlled part | indirectly: the public part carries `ControlledData`, a salted digest of the controlled part, and the service compares the two before it hands out anything controlled |
 | the view of a reader with access rights | no – such an answer carries no signature, so a verifier never compares a signature with more than was signed |
-| the compressed representation | no – it is derived from the full one |
+| the compressed representation | no – it is derived from the full one. It is what the carrier host and the API return without a parameter, so a reader who wants the signature asks for the full one |
 | earlier versions | yes – each version keeps the signature it carried when it was replaced, together with the public part it covers |
 
 The signature and the hash in the passport identifier cover the same content, and each proves something the other does not: the hash, that nothing changed since it was attested; the signature, who stands behind it.
 
 ## Submitting a signature
 
-The passport changes with every write – at least its `lastUpdated` – so the signature has to be renewed after each one. The cycle: fetch the public part in the full representation without a token, sign it, and submit it with a **fresh token** of the owner:
+The passport changes with every write – at least its `lastUpdated` – so the signature has to be renewed after each one. The cycle: fetch the public part in the full representation (`representation=full`) without a token, sign it, and submit it with a **fresh token** of the owner:
 
 ```http
 PUT /dpp/v1/dpps/{dppId}/signature
@@ -118,14 +118,14 @@ Every write asks for a new signature, including one that only names a new access
 
 ## Fetching and checking it
 
-A reader asks for the signature the same way it asks for the passport, with two differences: it prefers `application/jose`, and – on the API – it asks for the full representation. The public test passport TEST-SIG-0002 is kept by the DPP Service itself and answers on its printed identifier:
+A reader asks for the signature the same way it asks for the passport, with two differences: it prefers `application/jose`, and it asks for the full representation – at the link on the product as on the API. The public test passport TEST-SIG-0002 is kept by the DPP Service itself and answers on its printed identifier:
 
 ```sh
 curl -H 'Accept: application/jose, application/json;q=0.5' \
-  https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002
+  'https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002?representation=full'
 ```
 
-If the state is `signed`, the answer is the JWS, `Content-Type: application/jose`. Otherwise it is the ordinary JSON, with the state in the header. No token is needed: the signature covers the public part, and a reader with access rights who wants it fetches it without a token. A verifier that compares the signature with the JSON answer to the same request therefore never finds a mismatch.
+If the state is `signed`, the answer is the JWS, `Content-Type: application/jose`. Otherwise it is the JSON of the full representation, with the state in the header. Without `representation=full` the answer is the compressed JSON even with this `Accept`: it carries no signature, and its header still says whether one exists. No token is needed: the signature covers the public part, and a reader with access rights who wants it fetches it without a token. A verifier that compares the signature with the full JSON answer to the same request therefore never finds a mismatch.
 
 **Earlier versions.** The dated read answers the same way with the signature kept for the version it returns:
 
@@ -138,7 +138,7 @@ For TEST-SIG-0002, this date falls on its first version, of 28 October 2026; the
 
 A signature of an earlier version is handed out only while the passport's access policy is the one that version had; under a later policy the version reads differently from what was signed, and the answer is the JSON. The key of an earlier version is not checked again: a later change of key does not undo a signature that held when it was given.
 
-**From the command line.** `bin/verify_dpp` from the open-source DPP Service checks a passport the way any reader can. Its **step 7** fetches the signature at the link on the product and at the service, verifies it against the operator's DID and compares it with the passport delivered at the same address; its **step 8** checks the signature of every version the identifier's log records:
+**From the command line.** `bin/verify_dpp` from the open-source DPP Service checks a passport the way any reader can. Its **step 7** fetches the signature at the link on the product and at the service, both in the full representation, verifies it against the operator's DID and compares it with the passport delivered at the same address; its **step 8** checks the signature of every version the identifier's log records:
 
 ```sh
 bundle exec ruby bin/verify_dpp https://id.ownyourdata.eu/01/09520123456788/21/TEST-SIG-0002
@@ -173,4 +173,4 @@ In the [DPP Linter]({{ '/dpp-linter/' | relative_url }}), DPP-SEC-002 checks tha
 > - **Who the signer is.** The signature shows which DID signed. That this DID belongs to a particular company needs a credential from a trusted body, which is not attached yet.
 {: .open}
 
-This article explains how the DPP Service handles the economic operator's signature; it is not legal advice. It reflects the state of 16 December 2026.
+This article explains how the DPP Service handles the economic operator's signature; it is not legal advice. It reflects the state of 30 December 2026.

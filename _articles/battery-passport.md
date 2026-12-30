@@ -147,7 +147,7 @@ In December 2026 the Commission published new versions of the registry's documen
 2. **Enrol your organisation in the EU registry.** This is possible now. It needs an EU Login and a qualified electronic seal – for a sole trader, a qualified electronic signature – with the key on a qualified device or at a qualified remote signing service.
 3. **Collect the data** with your suppliers, using the Commission's list of 72 data points per category.
 4. **Decide on identifiers and data carriers**: a unique identifier per battery and a QR code that leads to the passport.
-5. **Make the passport readable for the registry**: at the product identifier, within three redirects, in the compressed representation without a parameter, with `contentSpecificationIds` for core, batteries and subgroup.
+5. **Make the passport readable for the registry**: at the product identifier, within three redirects, in the compressed representation without a parameter, with `contentSpecificationIds` for core, batteries and subgroup. From 30 December 2026, the DPP Service of OwnYourData serves a passport that names these releases in that form – language maps and `dppStatus` codes without a parameter, EN 18223 with `representation=full` – and the DPP Manager from version 0.1.17 has a product type for batteries of light means of transport that names them.
 6. **Choose where the passports are kept** – yourself or a DPP service provider – and make sure they stay available if either of you stops operating.
 7. **Classify each attribute** as public, for persons with a legitimate interest or for authorities, along Annex XIII, and keep the legitimate-interest group configurable.
 8. **Plan the updates** for the data that changes over the battery's life, such as state of health.

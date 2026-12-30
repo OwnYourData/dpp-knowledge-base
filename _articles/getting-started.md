@@ -73,7 +73,7 @@ Open `http://localhost:3000` and choose a passphrase. It encrypts the one file i
 docker compose pull && docker compose up -d --force-recreate
 ```
 
-The current version is 0.1.16 of 28 December 2026; the version is shown at the bottom of every page. **The DPP Service accepts writes only from version 0.1.11 on**, because every write has to name its request – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}). Up to version 0.1.6, the DPP Manager wrote the passphrase in plain text into the container's log; recreating the container removes that old log. If you have passed a log of the container on to anyone, change the passphrase under *Data file* – see the [changelog](https://github.com/OwnYourData/dpp-manager-public/blob/main/CHANGELOG.md#017). Since 0.1.8, a form is no longer lost when the data file locks itself (see step 5).
+The current version is 0.1.17 of 30 December 2026; the version is shown at the bottom of every page. **The DPP Service accepts writes only from version 0.1.11 on**, because every write has to name its request – see [Bound writes and the write log]({{ '/bound-writes/' | relative_url }}). Up to version 0.1.6, the DPP Manager wrote the passphrase in plain text into the container's log; recreating the container removes that old log. If you have passed a log of the container on to anyone, change the passphrase under *Data file* – see the [changelog](https://github.com/OwnYourData/dpp-manager-public/blob/main/CHANGELOG.md#017). Since 0.1.8, a form is no longer lost when the data file locks itself (see step 5).
 
 **A second DPP Manager** on the same computer goes into a folder of its own, with its own port and container name. Put both into a file `.env` next to `docker-compose.yml`, for example `DPP_MANAGER_PORT=3001` and `DPP_MANAGER_CONTAINER=dpp-manager-2`; the container name can be set this way from version 0.1.9 of `docker-compose.yml`.
 
@@ -165,6 +165,6 @@ The warnings are expected for now. **DPP-ID-016:** the operator's identity is se
 - **Decide who reads what.** Switch on access classes for the product type, and the parts that are not public go only to readers with the right access. See [Role-based access]({{ '/role-based-access/' | relative_url }}).
 - **Correct the passport.** Change the answers and send a correction; every version stays readable by date.
 - **End it.** At the end of the product's life, *End the passport* stops serving it and revokes its identifier.
-- **Batteries.** The DPP Manager ships a second product type, the traction battery – see [Battery passport]({{ '/battery-passport/' | relative_url }}).
+- **Batteries.** The DPP Manager ships two battery types: the traction battery, and from version 0.1.17 the battery of a light means of transport, built for the EU registry – see [Battery passport]({{ '/battery-passport/' | relative_url }}).
 
 The example passport describes a product that does not exist. It was created in the intermediary's test environment, which is reset regularly – so its link may no longer work when you read this. Your own passport, with your own link, works the same way.
